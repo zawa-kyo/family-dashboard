@@ -7,3 +7,24 @@
 取得結果には取得時刻を添える。障害からの自動復旧や古い情報の詳細な表示制御は、初期段階では対象としない。
 
 内部 API は例として `GET /api/dashboard` を設け、カードごとにデータと取得時刻を返す。画面は1分ごとに内部 API を読み直し、外部への取得間隔は Go 側で管理する。機密情報を含むレスポンスはブラウザや中間キャッシュに保存させない。
+
+外部サービスからの取得と画面の更新は、それぞれの間隔で行う。
+
+```mermaid
+sequenceDiagram
+    participant External as 外部サービス
+    participant Go as Go サーバー
+    participant Browser as ブラウザ
+    par 外部サービスの定期取得
+        loop サービスごとの取得間隔
+            Go->>External: データを取得
+            External-->>Go: 取得結果
+            Note over Go: 結果と取得時刻を保持
+        end
+    and 画面の更新
+        loop 画面の更新間隔
+            Browser->>Go: 内部 API を取得
+            Go-->>Browser: 保持したデータと取得時刻
+        end
+    end
+```
