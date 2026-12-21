@@ -1,0 +1,8 @@
+[extend]
+useDefault = true
+
+[[rules]]
+id = "piyolog-feed-url"
+description = "PiyoLog data feed URL"
+regex = '''https://feed\.piyolog\.com/v1/feed/[^/\s"'{}]+/[^/\s"'{}]+/[^/\s"'{}]+'''
+keywords = ["feed.piyolog.com/v1/feed/"]
