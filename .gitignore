@@ -1,0 +1,12 @@
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+!.env.*.example
+/config/local/
+/secrets/
+
+# Build outputs and dependencies
+/dist/
+/web/dist/
+/web/node_modules/

@@ -1,0 +1,14 @@
+amends "hk:/Config.pkl"
+
+hooks {
+  ["pre-commit"] {
+    fix = false
+    stage = false
+    stash = "none"
+    steps {
+      ["secrets"] {
+        check = "betterleaks git --pre-commit --staged --redact --verbose --validation=false --config .betterleaks.toml"
+      }
+    }
+  }
+}

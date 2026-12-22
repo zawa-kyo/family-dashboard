@@ -1,0 +1,49 @@
+[tools]
+betterleaks = "1.10.1"
+hk = "2.16.0"
+node = "26"
+
+[tasks."dev:web"]
+description = "Start the React development server with sample settings"
+dir = "web"
+run = "npm run dev"
+
+[tasks."dev:web-api"]
+description = "Start the React development server connected to Go"
+dir = "web"
+run = "npm run dev:api"
+
+[tasks."dev:go"]
+description = "Start the Go configuration API with debugging enabled"
+run = 'go run -gcflags="all=-N -l" ./cmd/dashboard -api-only'
+
+[tasks."build:web"]
+description = "Build the React frontend"
+dir = "web"
+run = "npm run build"
+
+[tasks."build:debug"]
+description = "Build the frontend and a Go binary for debugging"
+depends = ["build:web"]
+run = [
+  "mkdir -p dist",
+  'go build -gcflags="all=-N -l" -o dist/dashboard-debug ./cmd/dashboard',
+]
+
+[tasks.serve]
+description = "Build the frontend and serve it with Go"
+depends = ["build:web"]
+run = "go run ./cmd/dashboard"
+
+[tasks."test:go"]
+description = "Run Go tests"
+run = "go test ./..."
+
+[tasks."test:web"]
+description = "Run React tests"
+dir = "web"
+run = "npm test"
+
+[tasks.test]
+description = "Run Go and React tests"
+depends = ["test:go", "test:web"]
