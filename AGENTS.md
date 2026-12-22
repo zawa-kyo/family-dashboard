@@ -8,6 +8,7 @@
 
 - [実装方針の目次](docs/implementation-proposal.md)
 - [目的と対象範囲](docs/purpose.md)
+- [日付と時刻を表示する MVP](docs/mvp.md)
 - [技術領域](docs/technology.md)
 - [アーキテクチャの概要](docs/architecture/README.md)
   - [Go サーバーと React アプリケーション](docs/architecture/components.md)
