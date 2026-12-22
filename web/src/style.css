@@ -1,5 +1,9 @@
 :root {
-  font-family: system-ui, -apple-system, 'Hiragino Kaku Gothic ProN', sans-serif;
+  font-family:
+    system-ui,
+    -apple-system,
+    "Hiragino Kaku Gothic ProN",
+    sans-serif;
   color: #253d36;
   background: #f4f3ed;
   font-synthesis: none;
@@ -26,7 +30,7 @@ body {
   display: flex;
   align-items: center;
   gap: 12px;
-  letter-spacing: .14em;
+  letter-spacing: 0.14em;
   font-size: 11px;
   font-weight: 700;
 }
@@ -40,7 +44,7 @@ body {
 .header-detail {
   margin-left: auto;
   color: #81918a;
-  letter-spacing: .08em;
+  letter-spacing: 0.08em;
   font-weight: 500;
 }
 
@@ -56,7 +60,7 @@ body {
 
 .eyebrow {
   color: #b77d66;
-  letter-spacing: .24em;
+  letter-spacing: 0.24em;
   font-size: 12px;
   font-weight: 700;
 }
@@ -78,7 +82,7 @@ body {
 .date {
   margin: 25px 0 8px;
   font-size: clamp(18px, 3vw, 28px);
-  letter-spacing: .06em;
+  letter-spacing: 0.06em;
 }
 
 .time {
@@ -86,7 +90,7 @@ body {
   font-size: clamp(46px, 13vw, 160px);
   font-weight: 500;
   line-height: 1.1;
-  letter-spacing: -.04em;
+  letter-spacing: -0.04em;
   font-variant-numeric: tabular-nums;
 }
 
@@ -94,7 +98,7 @@ body {
   color: #89978f;
   margin: 20px 0 0;
   font-size: 12px;
-  letter-spacing: .08em;
+  letter-spacing: 0.08em;
 }
 
 .footer {
@@ -105,7 +109,7 @@ body {
 }
 
 .footer span:last-child {
-  letter-spacing: .08em;
+  letter-spacing: 0.08em;
   font-weight: 500;
 }
 

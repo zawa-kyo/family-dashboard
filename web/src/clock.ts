@@ -1,17 +1,17 @@
-import type { DisplayConfig } from './config';
+import type { DisplayConfig } from "./config";
 
 export function formatClock(now: Date, config: DisplayConfig) {
   const dateFormatter = new Intl.DateTimeFormat(config.locale, {
     timeZone: config.timeZone,
-    year: 'numeric',
-    month: 'numeric',
-    day: 'numeric',
-    weekday: 'short',
+    year: "numeric",
+    month: "numeric",
+    day: "numeric",
+    weekday: "short",
   });
 
   let date = dateFormatter.format(now);
 
-  if (config.locale.toLowerCase().startsWith('ja')) {
+  if (config.locale.toLowerCase().startsWith("ja")) {
     const parts = Object.fromEntries(
       dateFormatter.formatToParts(now).map(({ type, value }) => [type, value]),
     );
@@ -21,10 +21,10 @@ export function formatClock(now: Date, config: DisplayConfig) {
 
   const time = new Intl.DateTimeFormat(config.locale, {
     timeZone: config.timeZone,
-    hour: '2-digit',
-    minute: '2-digit',
-    second: '2-digit',
-    hourCycle: 'h23',
+    hour: "2-digit",
+    minute: "2-digit",
+    second: "2-digit",
+    hourCycle: "h23",
   }).format(now);
 
   return { date, time };
