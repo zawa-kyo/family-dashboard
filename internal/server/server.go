@@ -18,6 +18,7 @@ func NewHandler(cfg config.Config, assets fs.FS) http.Handler {
 		w.Header().Set("Cache-Control", "no-store")
 		_ = json.NewEncoder(w).Encode(cfg)
 	})
+
 	mux.HandleFunc("/api/", http.NotFound)
 	mux.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
 		if r.Method != http.MethodGet && r.Method != http.MethodHead {
@@ -25,16 +26,20 @@ func NewHandler(cfg config.Config, assets fs.FS) http.Handler {
 			http.Error(w, "method not allowed", http.StatusMethodNotAllowed)
 			return
 		}
+
 		name := strings.TrimPrefix(path.Clean(r.URL.Path), "/")
 		if name == "." || name == "" {
 			name = "index.html"
 		}
+
 		info, err := fs.Stat(assets, name)
 		if err != nil || info.IsDir() {
 			http.NotFound(w, r)
 			return
 		}
+
 		http.ServeFileFS(w, r, assets, name)
 	})
+
 	return mux
 }

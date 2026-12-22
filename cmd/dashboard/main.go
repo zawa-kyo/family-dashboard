@@ -20,6 +20,7 @@ func main() {
 	if err != nil {
 		log.Fatal(err)
 	}
+
 	if !*apiOnly {
 		if info, err := os.Stat(*assets); err != nil || !info.IsDir() {
 			log.Fatalf("frontend build directory %q not found; run npm run build in web", *assets)
@@ -31,6 +32,7 @@ func main() {
 		Handler:           server.NewHandler(cfg, os.DirFS(*assets)),
 		ReadHeaderTimeout: 5 * time.Second,
 	}
+
 	log.Printf("dashboard listening on http://%s", srv.Addr)
 	log.Fatal(srv.ListenAndServe())
 }

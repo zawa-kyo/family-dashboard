@@ -16,7 +16,9 @@ func TestHandler(t *testing.T) {
 		"index.html":    &fstest.MapFile{Data: []byte("<h1>Dashboard</h1>")},
 		"assets/app.js": &fstest.MapFile{Data: []byte("console.log('ok')")},
 	}
+
 	handler := NewHandler(config.Config{TimeZone: "Asia/Tokyo", Locale: "ja-JP"}, assets)
+
 	for _, tc := range []struct {
 		path     string
 		status   int
@@ -36,8 +38,10 @@ func TestHandler(t *testing.T) {
 			}
 		})
 	}
+
 	w := httptest.NewRecorder()
 	handler.ServeHTTP(w, httptest.NewRequest(http.MethodGet, "/api/config", nil))
+
 	var got config.Config
 	if err := json.Unmarshal(w.Body.Bytes(), &got); err != nil || w.Code != http.StatusOK || got.TimeZone != "Asia/Tokyo" || got.Locale != "ja-JP" || w.Header().Get("Cache-Control") != "no-store" {
 		t.Fatalf("config response = %s, status = %d, error = %v", w.Body.String(), w.Code, err)
