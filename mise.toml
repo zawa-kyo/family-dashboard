@@ -1,3 +1,4 @@
 [tools]
 betterleaks = "1.10.1"
 hk = "2.16.0"
+node = "26"
