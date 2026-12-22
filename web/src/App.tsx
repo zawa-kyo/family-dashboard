@@ -51,7 +51,6 @@ export default function App({ now = systemClock }: { now?: ClockSource }) {
           ✳
         </span>
         <span>FAMILY DASHBOARD</span>
-        <span className="header-detail">暮らしの、まんなかに。</span>
       </header>
 
       <div className="content">
@@ -66,11 +65,6 @@ export default function App({ now = systemClock }: { now?: ClockSource }) {
           <p>読み込み中…</p>
         )}
       </div>
-
-      <footer className="footer">
-        <span>OUR EVERYDAY</span>
-        <span>家族の時間を、ここに。</span>
-      </footer>
     </main>
   );
 }

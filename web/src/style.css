@@ -25,8 +25,7 @@ body {
   padding: clamp(24px, 4.5vw, 64px);
 }
 
-.header,
-.footer {
+.header {
   display: flex;
   align-items: center;
   gap: 12px;
@@ -39,13 +38,6 @@ body {
   color: #de805c;
   font-size: 24px;
   line-height: 1;
-}
-
-.header-detail {
-  margin-left: auto;
-  color: #81918a;
-  letter-spacing: 0.08em;
-  font-weight: 500;
 }
 
 .content {
@@ -99,27 +91,4 @@ body {
   margin: 20px 0 0;
   font-size: 12px;
   letter-spacing: 0.08em;
-}
-
-.footer {
-  justify-content: space-between;
-  color: #99a59d;
-  border-top: 1px solid #dcded5;
-  padding-top: 20px;
-}
-
-.footer span:last-child {
-  letter-spacing: 0.08em;
-  font-weight: 500;
-}
-
-@media (max-width: 480px) {
-  .header-detail {
-    display: none;
-  }
-
-  .footer {
-    font-size: 9px;
-    gap: 8px;
-  }
 }
