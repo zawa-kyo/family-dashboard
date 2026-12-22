@@ -6,17 +6,16 @@ A personal family dashboard developed in a public repository. The first version 
 
 Requirements: Go 1.23 or later and mise. Run `mise install` to set up the tools, including the Node.js version in `mise.toml`, then run `mise x node -- npm ci` in `web` to install frontend dependencies.
 
-To run the React screen on its own with development-only sample settings:
+From the repository root, run the React screen on its own with development-only sample settings:
 
 ```sh
-cd web
-mise x node -- npm run dev
+mise run dev:web
 ```
 
-To test React against the Go configuration API, start `go run -gcflags="all=-N -l" ./cmd/dashboard -api-only` at the repository root and `mise x node -- npm run dev:api` in `web`. The Go flags disable optimizations and inlining for debugging. Vite forwards `/api` requests to Go at `127.0.0.1:8080`.
+To test React against the Go configuration API, run `mise run dev:go` and `mise run dev:web-api` in separate terminals. The Go task disables optimizations and inlining for debugging. Vite forwards `/api` requests to Go at `127.0.0.1:8080`.
 
-For the production-style build, run `mise x node -- npm run build` in `web`, then `go run ./cmd/dashboard` at the repository root and open `http://127.0.0.1:8080`. Go serves the built files from `web/dist` and provides `/api/config`. Set `DASHBOARD_TIME_ZONE` and `DASHBOARD_LOCALE` when starting Go to override `Asia/Tokyo` and `ja-JP`.
+For the production-style build, run `mise run serve` and open `http://127.0.0.1:8080`. This task builds the frontend before starting Go. Go serves the built files from `web/dist` and provides `/api/config`. Set `DASHBOARD_TIME_ZONE` and `DASHBOARD_LOCALE` when starting Go to override `Asia/Tokyo` and `ja-JP`.
 
-Run backend tests with `go test ./internal/... ./cmd/...` and frontend tests with `mise x node -- npm test` in `web`. Repository guidance is in [AGENTS.md](AGENTS.md).
+`mise run build:debug` builds the frontend and a Go binary for debugging at `dist/dashboard-debug`. Start the binary from the repository root. Run both test suites with `mise run test`, or use `mise run test:go` and `mise run test:web` separately. List the tasks with `mise tasks ls`; see [AGENTS.md](AGENTS.md) for repository guidance.
 
 [日本語](README-ja.md)
